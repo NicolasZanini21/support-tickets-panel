@@ -1,59 +1,63 @@
-# SupportTicketsPanel
+// Take-home Challenge Angular – Panel de Soporte y Gestión de Tickets
+// Seniority: Semi-senior
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+## Funcionalidades implementadas
 
-## Development server
+// Lista de tickets (/tickets)
+- Tabla con columnas: ID, Título, Estado, Prioridad, Categoría, Responsable, Creación, Última actualización
+- Búsqueda por texto (título o descripción) con debounceTime y cancelación de requests usando switchMap
+- Filtros por estado, prioridad, categoría y responsable
+- Orden por última actualización (default) o prioridad
+- Paginación client-side (justificación: mock local, no hay backend real)
+- Estados de UI: loading, empty state y error con botón de reintento
 
-To start a local development server, run:
+// Detalle de ticket (/tickets/:id)
+- Header con los datos principales del ticket
+- Lista de comentarios con autor, fecha y mensaje
+- Acciones: cambiar estado y prioridad, con guardado en el mock
+- Agregar comentarios con validación mínima
+- Botón "Volver" que preserva filtros y página
 
-```bash
-ng serve
-```
+// Crear / Editar ticket (/tickets/new y /tickets/:id/edit)
+- Formulario con validaciones claras:
+  - Título: mínimo 5 caracteres
+  - Descripción: mínimo 20 caracteres
+  - Categoría, Prioridad, Responsable
+  - Estado solo editable en edición
+- Feedback visual al guardar
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Mock API / Datos
+- 60 tickets generados con diferentes estados, prioridades, categorías y responsables
+- Comentarios simulados por ticket con mock local
+- Todos los cambios se guardan en localStorage para persistencia temporal durante la sesión
 
-## Code scaffolding
+## Arquitectura y decisiones técnicas
+- Angular 17 + Standalone Components para simplificar lazy loading y modularidad
+- Servicios con BehaviorSubject y signals para manejo de estado reactivo
+- Uso de RxJS operators: debounceTime, distinctUntilChanged, switchMap, catchError, finalize
+- Deep-linking: filtros, búsqueda, orden y página se sincronizan con query params
+- Interfaz de usuario responsive y accesible (labels, navegación por teclado, feedback claro)
+- TrackBy usado en ngFor para optimización de rendering
+- Persistencia local: tickets y comentarios guardados en localStorage
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cómo correr la app
+1. Clonar el repositorio
+// git clone <URL_DEL_REPO>
+// cd support-tickets-panel
+2. Instalar dependencias
+// npm install
+3. Levantar la app
+// npm start
+4. Abrir en el navegador
+// http://localhost:4200
 
-```bash
-ng generate component component-name
-```
+## Rutas principales
+- /tickets → Lista de tickets (filtros, búsqueda, paginación)
+- /tickets/new → Crear un ticket
+- /tickets/:id → Ver detalle de un ticket y sus comentarios
+- /tickets/:id/edit → Editar un ticket existente
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Estructura del proyecto
+- /shared → Modelos y componentes compartidos
+- /features/tickets → Páginas, forms, detalle y mocks
+- /core → Servicios, guards e interceptors (si los hubiera)

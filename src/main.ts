@@ -1,6 +1,15 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { AppComponent } from './app/app.component';
+import { provideRouter } from '@angular/router';
+import { routes } from './app/app.routes';
+import { provideHttpClient } from '@angular/common/http';
+import { TicketsService } from './app/features/tickets/data-access/tickets.service';
+import { TicketsServiceMock } from './app/features/tickets/data-access/mocks/tickets.service.mock';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(),
+    { provide: TicketsService, useClass: TicketsServiceMock } // <-- usamos el mock
+  ]
+});

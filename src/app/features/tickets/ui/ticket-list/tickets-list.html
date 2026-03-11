@@ -1,0 +1,95 @@
+<div class="toolbar">
+  <button type="button" class="btn btn-primary" (click)="goToNewTicket()">
+    Nuevo Ticket
+  </button>
+</div>
+
+<div *ngIf="loading()" class="loading">Cargando tickets...</div>
+
+<div *ngIf="error()" class="error">
+  Error al cargar tickets
+  <button class="btn btn-retry" (click)="retry()">Reintentar</button>
+</div>
+
+<div *ngIf="!loading() && tickets().length === 0" class="empty">
+  No se encontraron tickets
+</div>
+
+<div class="filters">
+  <input [formControl]="searchControl" placeholder="Buscar tickets..." />
+
+  <div class="sort">
+    <label>Ordenar por:</label>
+    <select 
+      [ngModel]="sortBy()" 
+      (ngModelChange)="sortBy.set($event); applyFilters()"
+    >
+      <option value="updatedAt">Última actualización</option>
+      <option value="priority">Prioridad</option>
+    </select>
+  </div>
+
+  <select [formControl]="statusControl">
+    <option value="">Todos los estados</option>
+    <option value="OPEN">OPEN</option>
+    <option value="IN_PROGRESS">IN_PROGRESS</option>
+    <option value="DONE">DONE</option>
+  </select>
+
+  <select [formControl]="priorityControl">
+    <option value="">Todas las prioridades</option>
+    <option value="LOW">LOW</option>
+    <option value="MEDIUM">MEDIUM</option>
+    <option value="HIGH">HIGH</option>
+  </select>
+
+  <select [formControl]="categoryControl">
+    <option value="">Todas las categorías</option>
+    <option value="TECH">TECH</option>
+    <option value="BILLING">BILLING</option>
+    <option value="OTHER">OTHER</option>
+  </select>
+
+  <input
+    type="text"
+    placeholder="Responsable"
+    [formControl]="assigneeControl"
+  />
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Estado</th>
+      <th>Prioridad</th>
+      <th>Categoría</th>
+      <th>Responsable</th>
+      <th>Creación</th>
+      <th>Última actualización</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr 
+      *ngFor="let ticket of tickets(); trackBy: trackById"
+      (click)="goToTicket(ticket.id)"
+      style="cursor: pointer"
+    >
+      <td>{{ ticket.id }}</td>
+      <td>{{ ticket.title }}</td>
+      <td>{{ ticket.status }}</td>
+      <td>{{ ticket.priority }}</td>
+      <td>{{ ticket.category }}</td>
+      <td>{{ ticket.assignee }}</td>
+      <td>{{ ticket.createdAt | date:'short' }}</td>
+      <td>{{ ticket.updatedAt | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="pagination" *ngIf="totalPages() > 1">
+  <button (click)="changePage(page() - 1)" [disabled]="page() === 1">Anterior</button>
+  <span>Página {{ page() }} de {{ totalPages() }}</span>
+  <button (click)="changePage(page() + 1)" [disabled]="page() === totalPages()">Siguiente</button>
+</div>

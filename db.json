@@ -1,0 +1,53 @@
+{
+  "tickets": [
+    {
+      "id": 1,
+      "title": "Error al pagar factura",
+      "description": "El sistema no procesa la tarjeta",
+      "status": "OPEN",
+      "priority": "HIGH",
+      "category": "BILLING",
+      "assignee": "Juan",
+      "createdAt": "2026-03-01T10:00:00",
+      "updatedAt": "2026-03-01T10:00:00"
+    },
+    {
+      "id": 2,
+      "title": "Problema con login",
+      "description": "No puedo ingresar con mi usuario",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "category": "TECH",
+      "assignee": "Maria",
+      "createdAt": "2026-03-02T09:30:00",
+      "updatedAt": "2026-03-02T11:00:00"
+    },
+    {
+      "id": 3,
+      "title": "Consulta sobre facturación",
+      "description": "Quiero modificar la fecha de pago",
+      "status": "DONE",
+      "priority": "LOW",
+      "category": "BILLING",
+      "assignee": "Carlos",
+      "createdAt": "2026-03-01T14:00:00",
+      "updatedAt": "2026-03-03T08:00:00"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "ticketId": 1,
+      "author": "Support",
+      "message": "Estamos revisando el problema",
+      "createdAt": "2026-03-01T11:00:00"
+    },
+    {
+      "id": 2,
+      "ticketId": 2,
+      "author": "Maria",
+      "message": "Ya iniciamos el proceso de solución",
+      "createdAt": "2026-03-02T12:00:00"
+    }
+  ]
+}
